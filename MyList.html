@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Manage your saved movies and series on Maluti Stream.">
+  <title>Maluti Stream | My List</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg navbar-dark py-2">
+      <div class="container-fluid px-3 px-lg-5">
+        
+        <a class="brand-logo" href="Home.html">
+          <div class="brand-icon">
+            <i class="bi bi-play-circle-fill fs-5"></i>
+          </div>
+          <span>MALUTI <span class="dot">STREAM</span></span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#malutiNavbar" aria-controls="malutiNavbar" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="malutiNavbar">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+            <li class="nav-item">
+              <a class="nav-link" href="Home.html"><i class="bi bi-house-door"></i> Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="Browse.html"><i class="bi bi-grid-3x3-gap"></i> Browse</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="Search.html"><i class="bi bi-search"></i> Search & Filter</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="MyList.html">
+                <i class="bi bi-bookmark-heart"></i> My List
+                <span class="nav-watchlist-badge">0</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="About.html"><i class="bi bi-info-circle"></i> About</a>
+            </li>
+          </ul>
+
+          <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+            <a href="Search.html" class="btn btn-maluti_stream-outline py-1 px-3" title="Search">
+              <i class="bi bi-search"></i>
+            </a>
+            <div id="nav-user-slot">
+              <a href="SignIn.html" class="btn btn-maluti_stream-primary py-1 px-3">
+                <i class="bi bi-person-fill"></i> Sign In
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="py-4">
+    <div class="container-fluid px-3 px-lg-5">
+
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+          <h1 class="display-5 fw-bold mb-1">
+            <i class="bi bi-bookmark-heart text-danger me-2"></i>My Saved Movies
+          </h1>
+          <p class="text-secondary-custom mb-0">
+            Your saved movies and series ready to watch anytime.
+          </p>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge bg-danger fs-6 px-3 py-2" id="watchlistCountBadge">
+            0 Movies Saved
+          </span>
+          <button type="button" class="btn btn-outline-danger btn-sm py-2 px-3" id="clearAllWatchlistBtn">
+            <i class="bi bi-trash3 me-1"></i> Clear List
+          </button>
+        </div>
+      </div>
+
+      <div class="status-banner mb-4">
+        <i class="bi bi-bookmark-star-fill text-danger fs-5"></i>
+        <div>
+          <strong>Saved on This Device:</strong> Your movie list is automatically remembered here so you can pick up watching where you left off.
+        </div>
+      </div>
+
+      <section>
+        <div class="catalogue-grid" id="watchlistGrid">
+        </div>
+
+        <div id="emptyWatchlistState" class="empty-state d-none">
+          <div class="empty-state-icon">
+            <i class="bi bi-bookmark-plus text-secondary"></i>
+          </div>
+          <h3 class="fw-bold mb-2">Your List is Empty</h3>
+          <p class="text-secondary-custom mb-4 mx-auto max-w-480">
+            You have not saved any movies yet. Click the + button on any movie card to add it to your list.
+          </p>
+          <a href="Browse.html" class="btn btn-maluti_stream-primary px-4 py-2">
+            <i class="bi bi-film me-1"></i> Browse Movies
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-fluid px-3 px-lg-5">
+      <div class="row g-4 mb-4">
+        
+        <div class="col-12 col-md-4">
+          <a class="brand-logo mb-3 d-inline-flex" href="Home.html">
+            <div class="brand-icon">
+              <i class="bi bi-play-circle-fill fs-5"></i>
+            </div>
+            <span>MALUTI <span class="dot">STREAM</span></span>
+          </a>
+          <p class="text-secondary-custom small mb-3">
+            Maluti Stream is your online movie and series website. Watch movies, series, and cartoons anytime on your device.
+          </p>
+          <div class="d-flex gap-3">
+            <a href="#" class="text-secondary-custom fs-5" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-secondary-custom fs-5" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="text-secondary-custom fs-5" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="text-secondary-custom fs-5" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-2">
+          <h6 class="text-white fw-bold mb-3">Pages</h6>
+          <ul class="footer-links-list">
+            <li><a href="Home.html"><i class="bi bi-chevron-right small"></i> Home</a></li>
+            <li><a href="Browse.html"><i class="bi bi-chevron-right small"></i> Browse Movies</a></li>
+            <li><a href="Search.html"><i class="bi bi-chevron-right small"></i> Search & Filter</a></li>
+            <li><a href="MyList.html"><i class="bi bi-chevron-right small"></i> My List</a></li>
+            <li><a href="About.html"><i class="bi bi-chevron-right small"></i> About Us</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <h6 class="text-white fw-bold mb-3">Categories</h6>
+          <ul class="footer-links-list">
+            <li><a href="Browse.html?genre=action"><i class="bi bi-chevron-right small"></i> Action & Thriller</a></li>
+            <li><a href="Browse.html?genre=scifi"><i class="bi bi-chevron-right small"></i> Sci-Fi & Fantasy</a></li>
+            <li><a href="Browse.html?genre=drama"><i class="bi bi-chevron-right small"></i> Drama</a></li>
+            <li><a href="Browse.html?genre=cartoons"><i class="bi bi-chevron-right small"></i> Cartoons & Animation</a></li>
+            <li><a href="Browse.html"><i class="bi bi-chevron-right small"></i> Top Rated</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-3">
+          <h6 class="text-white fw-bold mb-3">Help</h6>
+          <ul class="footer-links-list">
+            <li><a href="About.html#malutiFaqAccordion"><i class="bi bi-chevron-right small"></i> Questions & Answers</a></li>
+            <li><a href="About.html#contactHelpForm"><i class="bi bi-chevron-right small"></i> Contact Us</a></li>
+            <li><a href="SignIn.html"><i class="bi bi-chevron-right small"></i> Account</a></li>
+            <li><a href="#"><i class="bi bi-chevron-right small"></i> Terms</a></li>
+            <li><a href="#"><i class="bi bi-chevron-right small"></i> Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-3 border-top border-secondary border-opacity-25 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+        <p class="mb-0 text-secondary-custom small">
+          &copy; Maluti Stream 2026. All rights reserved.
+        </p>
+        <p class="mb-0 text-secondary-custom small">
+          <span class="badge bg-danger me-1">Maluti Stream</span> Movies and Series
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="confirmClearModal" tabindex="-1" aria-labelledby="confirmClearModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-content-maluti_stream">
+        <div class="modal-header modal-header-maluti_stream">
+          <h5 class="modal-title fw-bold" id="confirmClearModalLabel">
+            <i class="bi bi-exclamation-triangle-fill text-danger me-2"></i>Clear Saved Movies?
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body py-4">
+          <p class="mb-0">Are you sure you want to remove all movies from your saved list? You can always add them again later.</p>
+        </div>
+        <div class="modal-footer modal-footer-maluti_stream">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirmClearExecuteBtn">
+            Yes, Clear List
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="trailerModal" tabindex="-1" aria-labelledby="modalMovieTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content modal-content-maluti_stream">
+        <div class="modal-header modal-header-maluti_stream">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-play-circle-fill text-danger fs-4"></i>
+            <h5 class="modal-title fw-bold" id="modalMovieTitle">Watch Trailer</h5>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-0">
+          <div class="video-responsive-wrapper">
+            <iframe id="modalVideoIframe" src="" title="Video Player" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="p-4">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-3" id="modalMovieMeta">
+            </div>
+            <div id="modalMovieDesc">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer modal-footer-maluti_stream justify-content-between">
+          <button type="button" class="btn btn-watchlist-detail" id="modalWatchlistBtn">
+            <i class="bi bi-plus-lg me-1"></i> Add to My List
+          </button>
+          <div class="d-flex gap-2">
+            <a href="Title.html" class="btn btn-maluti_stream-outline" id="modalFullDetailsLink">
+              <i class="bi bi-arrow-up-right-square me-1"></i> Movie Page
+            </a>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
